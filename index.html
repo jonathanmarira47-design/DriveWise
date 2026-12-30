@@ -14,42 +14,266 @@
 
 <style>
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
+body{
 
-  margin: 0;
+margin:0;
 
-  padding: 20px;
+padding:20px;
 
-  background: #101010;
+background:#101010;
 
-  color: white;
+color:white;
 
-  font-family: Arial, sans-serif;
-
-}
-
-header {
-
-  padding: 20px 0;
-
-  border-bottom: 1px solid #d4af37;
+font-family:Arial,sans-serif;
 
 }
 
-.logo { color: #d4af37; font-size: 30px; font-weight: bold; }
+header{
 
-.subtitle { color: #aaa; margin-top: 8px; }
+padding:20px 0;
 
-h2 { color: #d4af37; margin-top: 30px; }
+border-bottom:1px solid #d4af37;
 
-.card {
+}
 
-  background: #1c1c1c;
+.logo{color:#d4af37;font-size:32px;font-weight:bold}
 
-  border: 1px solid #d4af37;
+.subtitle{color:#aaa;margin-top:8px}
 
-  border-radius: 12px;
+h2{color:#d4af37;margin-top:30px}
 
-  padding: 18px;
+.card{
+
+background:#1c1c1c;
+
+border:1px solid #d4af37;
+
+border-radius:12px;
+
+padding:18px;
+
+margin:15px 0;
+
+}
+
+input,button{
+
+width:100%;
+
+padding:13px;
+
+margin:7px 0;
+
+border-radius:7px;
+
+font-size:16px;
+
+}
+
+input{
+
+background:#292929;
+
+color:white;
+
+border:1px solid #555;
+
+}
+
+button{
+
+background:#d4af37;
+
+color:#101010;
+
+border:none;
+
+font-weight:bold;
+
+}
+
+.small{color:#aaa;font-size:13px}
+
+.stat{font-size:25px;color:#d4af37;font-weight:bold}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">DriveWise.</div>
+
+<div class="subtitle">Your car. Your control. Your journey.</div>
+
+</header>
+
+<h2>Welcome to DriveWise</h2>
+
+<p>Your personal car management dashboard.</p>
+
+<div class="card">
+
+<h3>🚗 My Vehicle</h3>
+
+<input id="car" placeholder="Enter car make and model">
+
+<input id="reg" placeholder="Registration number">
+
+<input id="mileage" type="number" placeholder="Current mileage">
+
+<button onclick="saveCar()">Save Vehicle</button>
+
+<p id="vehicleInfo"></p>
+
+</div>
+
+<div class="card">
+
+<h3>📊 Mileage Tracker</h3>
+
+<div class="stat" id="mileageDisplay">0 miles</div>
+
+<p class="small">Your recorded vehicle mileage</p>
+
+</div>
+
+<div class="card">
+
+<h3>🔧 Maintenance Records</h3>
+
+<input id="service" placeholder="Service or repair performed">
+
+<input id="serviceDate" type="date">
+
+<button onclick="addService()">Add Maintenance Record</button>
+
+<div id="records"></div>
+
+</div>
+
+<div class="card">
+
+<h3>📅 Service Reminder</h3>
+
+<input id="reminder" placeholder="Next service reminder">
+
+<input id="reminderDate" type="date">
+
+<button onclick="addReminder()">Save Reminder</button>
+
+<div id="reminders"></div>
+
+</div>
+
+<p class="small">DriveWise © 2026 | Drive smarter.</p>
+
+<script>
+
+function saveCar(){
+
+const car=document.getElementById('car').value;
+
+const reg=document.getElementById('reg').value;
+
+const mileage=document.getElementById('mileage').value;
+
+if(!car||!reg||!mileage){alert('Please complete all vehicle details.');return;}
+
+localStorage.setItem('dwCar',car);
+
+localStorage.setItem('dwReg',reg);
+
+localStorage.setItem('dwMileage',mileage);
+
+showCar();
+
+}
+
+function showCar(){
+
+const car=localStorage.getItem('dwCar');
+
+if(!car)return;
+
+document.getElementById('vehicleInfo').innerText=
+
+car+' | '+localStorage.getItem('dwReg');
+
+document.getElementById('mileageDisplay').innerText=
+
+Number(localStorage.getItem('dwMileage')).toLocaleString()+' miles';
+
+}
+
+function addService(){
+
+const name=document.getElementById('service').value;
+
+const date=document.getElementById('serviceDate').value;
+
+if(!name||!date){alert('Enter service details and date.');return;}
+
+const list=JSON.parse(localStorage.getItem('dwRecords')||'[]');
+
+list.push({name,date});
+
+localStorage.setItem('dwRecords',JSON.stringify(list));
+
+showRecords();
+
+}
+
+function showRecords(){
+
+const list=JSON.parse(localStorage.getItem('dwRecords')||'[]');
+
+document.getElementById('records').innerHTML=list.map(x=>
+
+'<p>'+x.name+' — '+x.date+'</p>').join('');
+
+}
+
+function addReminder(){
+
+const name=document.getElementById('reminder').value;
+
+const date=document.getElementById('reminderDate').value;
+
+if(!name||!date){alert('Enter reminder details and date.');return;}
+
+const list=JSON.parse(localStorage.getItem('dwReminders')||'[]');
+
+list.push({name,date});
+
+localStorage.setItem('dwReminders',JSON.stringify(list));
+
+showReminders();
+
+}
+
+function showReminders(){
+
+const list=JSON.parse(localStorage.getItem('dwReminders')||'[]');
+
+document.getElementById('reminders').innerHTML=list.map(x=>
+
+'<p>'+x.name+' — '+x.date+'</p>').join('');
+
+}
+
+showCar();
+
+showRecords();
+
+showReminders();
+
+</script>
+
+</body>
+
+</html>
