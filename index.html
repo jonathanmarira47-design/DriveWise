@@ -14,89 +14,141 @@
 
 <style>
 
-*{box-sizing:border-box}
+* { box-sizing: border-box; }
 
-body{
+body {
 
-margin:0;
+  margin: 0;
 
-padding:20px;
+  padding: 20px;
 
-background:#101010;
+  background: #101010;
 
-color:white;
+  color: white;
 
-font-family:Arial,sans-serif;
-
-}
-
-header{
-
-padding:20px 0;
-
-border-bottom:1px solid #d4af37;
+  font-family: Arial, sans-serif;
 
 }
 
-.logo{color:#d4af37;font-size:32px;font-weight:bold}
+header {
 
-.subtitle{color:#aaa;margin-top:8px}
+  padding: 20px 0;
 
-h2{color:#d4af37;margin-top:30px}
-
-.card{
-
-background:#1c1c1c;
-
-border:1px solid #d4af37;
-
-border-radius:12px;
-
-padding:18px;
-
-margin:15px 0;
+  border-bottom: 1px solid #d4af37;
 
 }
 
-input,button{
+.logo {
 
-width:100%;
+  color: #d4af37;
 
-padding:13px;
+  font-size: 34px;
 
-margin:7px 0;
-
-border-radius:7px;
-
-font-size:16px;
+  font-weight: bold;
 
 }
 
-input{
+.subtitle { color: #aaa; }
 
-background:#292929;
+h2 { color: #d4af37; }
 
-color:white;
+.card {
 
-border:1px solid #555;
+  background: #1c1c1c;
 
-}
+  border: 1px solid #d4af37;
 
-button{
+  border-radius: 16px;
 
-background:#d4af37;
+  padding: 22px;
 
-color:#101010;
-
-border:none;
-
-font-weight:bold;
+  margin: 24px 0;
 
 }
 
-.small{color:#aaa;font-size:13px}
+input, button {
 
-.stat{font-size:25px;color:#d4af37;font-weight:bold}
+  width: 100%;
+
+  padding: 15px;
+
+  margin: 8px 0;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+}
+
+input {
+
+  background: #292929;
+
+  color: white;
+
+  border: 1px solid #555;
+
+}
+
+button {
+
+  background: #d4af37;
+
+  color: #101010;
+
+  border: none;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+.result {
+
+  color: #d4af37;
+
+  font-size: 25px;
+
+  font-weight: bold;
+
+}
+
+.entry {
+
+  border-bottom: 1px solid #444;
+
+  padding: 12px 0;
+
+  overflow-wrap: anywhere;
+
+}
+
+small { color: #aaa; }
+
+.delete {
+
+  background: #633333;
+
+  color: white;
+
+  font-size: 13px;
+
+  padding: 9px;
+
+  width: auto;
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: #aaa;
+
+  padding: 25px 0;
+
+}
 
 </style>
 
@@ -106,9 +158,9 @@ font-weight:bold;
 
 <header>
 
-<div class="logo">DriveWise.</div>
+  <div class="logo">DriveWise.</div>
 
-<div class="subtitle">Your car. Your control. Your journey.</div>
+  <p class="subtitle">Your car. Your control. Your journey.</p>
 
 </header>
 
@@ -116,161 +168,307 @@ font-weight:bold;
 
 <p>Your personal car management dashboard.</p>
 
-<div class="card">
+<section class="card">
 
-<h3>🚗 My Vehicle</h3>
+<h2>🚗 My Vehicle</h2>
 
-<input id="car" placeholder="Enter car make and model">
+<form id="vehicleForm">
 
-<input id="reg" placeholder="Registration number">
+<input id="car" placeholder="Enter car make and model" required>
 
-<input id="mileage" type="number" placeholder="Current mileage">
+<input id="registration" placeholder="Registration number" required>
 
-<button onclick="saveCar()">Save Vehicle</button>
+<input id="mileage" type="number" min="0" placeholder="Current mileage" required>
 
-<p id="vehicleInfo"></p>
+<button>Save Vehicle</button>
 
-</div>
+</form>
 
-<div class="card">
+<div id="vehicleDisplay"></div>
 
-<h3>📊 Mileage Tracker</h3>
+</section>
 
-<div class="stat" id="mileageDisplay">0 miles</div>
+<section class="card">
 
-<p class="small">Your recorded vehicle mileage</p>
+<h2>📊 Mileage Tracker</h2>
 
-</div>
+<div class="result" id="mileageDisplay">0 miles</div>
 
-<div class="card">
+<p class="subtitle">Your recorded vehicle mileage</p>
 
-<h3>🔧 Maintenance Records</h3>
+</section>
 
-<input id="service" placeholder="Service or repair performed">
+<section class="card">
 
-<input id="serviceDate" type="date">
+<h2>🔧 Maintenance Records</h2>
 
-<button onclick="addService()">Add Maintenance Record</button>
+<form id="maintenanceForm">
 
-<div id="records"></div>
+<input id="maintenanceName" placeholder="Service or repair performed" required>
 
-</div>
+<input id="maintenanceDate" type="date" required>
 
-<div class="card">
+<button>Add Maintenance Record</button>
 
-<h3>📅 Service Reminder</h3>
+</form>
 
-<input id="reminder" placeholder="Next service reminder">
+<div id="maintenanceList"></div>
 
-<input id="reminderDate" type="date">
+</section>
 
-<button onclick="addReminder()">Save Reminder</button>
+<section class="card">
 
-<div id="reminders"></div>
+<h2>📅 Service Reminder</h2>
 
-</div>
+<form id="reminderForm">
 
-<p class="small">DriveWise © 2026 | Drive smarter.</p>
+<input id="reminderName" placeholder="What needs servicing?" required>
+
+<input id="reminderDate" type="date" required>
+
+<button>Save Reminder</button>
+
+</form>
+
+<div id="reminderList"></div>
+
+</section>
+
+<section class="card">
+
+<h2>⛽ Fuel Tracker</h2>
+
+<form id="fuelForm">
+
+<input id="fuelLitres" type="number" min="0.01" step="0.01" placeholder="Fuel purchased (litres)" required>
+
+<input id="fuelCost" type="number" min="0.01" step="0.01" placeholder="Amount spent (£)" required>
+
+<input id="fuelDate" type="date" required>
+
+<button>Add Fuel Record</button>
+
+</form>
+
+<h3>Total Fuel Spending</h3>
+
+<div class="result" id="fuelTotal">£0.00</div>
+
+<h3>Fuel Purchase History</h3>
+
+<div id="fuelList"></div>
+
+</section>
+
+<footer>
+
+DriveWise © 2026 | Drive smarter.
+
+</footer>
 
 <script>
 
-function saveCar(){
+const getData = key =>
 
-const car=document.getElementById('car').value;
+  JSON.parse(localStorage.getItem(key) || '[]');
 
-const reg=document.getElementById('reg').value;
+const saveData = (key, data) =>
 
-const mileage=document.getElementById('mileage').value;
+  localStorage.setItem(key, JSON.stringify(data));
 
-if(!car||!reg||!mileage){alert('Please complete all vehicle details.');return;}
+const escapeHTML = value =>
 
-localStorage.setItem('dwCar',car);
+  String(value).replace(/[&<>"']/g, c => ({
 
-localStorage.setItem('dwReg',reg);
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
 
-localStorage.setItem('dwMileage',mileage);
+    '"':'&quot;', "'":'&#39;'
 
-showCar();
+  })[c]);
 
-}
+let vehicle = JSON.parse(
 
-function showCar(){
+  localStorage.getItem('dwVehicle') || 'null'
 
-const car=localStorage.getItem('dwCar');
+);
 
-if(!car)return;
+let maintenance = getData('dwMaintenance');
 
-document.getElementById('vehicleInfo').innerText=
+let reminders = getData('dwReminders');
 
-car+' | '+localStorage.getItem('dwReg');
+let fuel = getData('dwFuel');
 
-document.getElementById('mileageDisplay').innerText=
+function showVehicle() {
 
-Number(localStorage.getItem('dwMileage')).toLocaleString()+' miles';
+  document.getElementById('vehicleDisplay').textContent =
 
-}
+    vehicle ? vehicle.car + ' | ' + vehicle.registration : '';
 
-function addService(){
+  document.getElementById('mileageDisplay').textContent =
 
-const name=document.getElementById('service').value;
-
-const date=document.getElementById('serviceDate').value;
-
-if(!name||!date){alert('Enter service details and date.');return;}
-
-const list=JSON.parse(localStorage.getItem('dwRecords')||'[]');
-
-list.push({name,date});
-
-localStorage.setItem('dwRecords',JSON.stringify(list));
-
-showRecords();
+    vehicle ? Number(vehicle.mileage).toLocaleString() + ' miles' : '0 miles';
 
 }
 
-function showRecords(){
+document.getElementById('vehicleForm').onsubmit = e => {
 
-const list=JSON.parse(localStorage.getItem('dwRecords')||'[]');
+  e.preventDefault();
 
-document.getElementById('records').innerHTML=list.map(x=>
+  vehicle = {
 
-'<p>'+x.name+' — '+x.date+'</p>').join('');
+    car: document.getElementById('car').value.trim(),
+
+    registration: document.getElementById('registration').value.trim(),
+
+    mileage: document.getElementById('mileage').value
+
+  };
+
+  localStorage.setItem('dwVehicle', JSON.stringify(vehicle));
+
+  showVehicle();
+
+  alert('Vehicle saved successfully!');
+
+};
+
+function renderList(key, elementId, data) {
+
+  const container = document.getElementById(elementId);
+
+  container.replaceChildren();
+
+  data.forEach((item, index) => {
+
+    const entry = document.createElement('div');
+
+    entry.className = 'entry';
+
+    const description = document.createElement('div');
+
+    description.textContent =
+
+      item.name + ' — ' + item.date +
+
+      (item.litres ? ' | ' + item.litres + ' litres' : '') +
+
+      (item.cost ? ' | £' + Number(item.cost).toFixed(2) : '');
+
+    const remove = document.createElement('button');
+
+    remove.className = 'delete';
+
+    remove.textContent = 'Delete';
+
+    remove.type = 'button';
+
+    remove.onclick = () => {
+
+      if (!confirm('Delete this record?')) return;
+
+      data.splice(index, 1);
+
+      saveData(key, data);
+
+      renderAll();
+
+    };
+
+    entry.append(description, remove);
+
+    container.appendChild(entry);
+
+  });
 
 }
 
-function addReminder(){
+document.getElementById('maintenanceForm').onsubmit = e => {
 
-const name=document.getElementById('reminder').value;
+  e.preventDefault();
 
-const date=document.getElementById('reminderDate').value;
+  maintenance.push({
 
-if(!name||!date){alert('Enter reminder details and date.');return;}
+    name: document.getElementById('maintenanceName').value.trim(),
 
-const list=JSON.parse(localStorage.getItem('dwReminders')||'[]');
+    date: document.getElementById('maintenanceDate').value
 
-list.push({name,date});
+  });
 
-localStorage.setItem('dwReminders',JSON.stringify(list));
+  saveData('dwMaintenance', maintenance);
 
-showReminders();
+  e.target.reset();
+
+  renderAll();
+
+};
+
+document.getElementById('reminderForm').onsubmit = e => {
+
+  e.preventDefault();
+
+  reminders.push({
+
+    name: document.getElementById('reminderName').value.trim(),
+
+    date: document.getElementById('reminderDate').value
+
+  });
+
+  saveData('dwReminders', reminders);
+
+  e.target.reset();
+
+  renderAll();
+
+};
+
+document.getElementById('fuelForm').onsubmit = e => {
+
+  e.preventDefault();
+
+  fuel.push({
+
+    name: 'Fuel purchase',
+
+    litres: Number(document.getElementById('fuelLitres').value),
+
+    cost: Number(document.getElementById('fuelCost').value),
+
+    date: document.getElementById('fuelDate').value
+
+  });
+
+  saveData('dwFuel', fuel);
+
+  e.target.reset();
+
+  renderAll();
+
+};
+
+function renderAll() {
+
+  showVehicle();
+
+  renderList('dwMaintenance', 'maintenanceList', maintenance);
+
+  renderList('dwReminders', 'reminderList', reminders);
+
+  renderList('dwFuel', 'fuelList', fuel);
+
+  const total = fuel.reduce(
+
+    (sum, item) => sum + Number(item.cost), 0
+
+  );
+
+  document.getElementById('fuelTotal').textContent =
+
+    '£' + total.toFixed(2);
 
 }
 
-function showReminders(){
-
-const list=JSON.parse(localStorage.getItem('dwReminders')||'[]');
-
-document.getElementById('reminders').innerHTML=list.map(x=>
-
-'<p>'+x.name+' — '+x.date+'</p>').join('');
-
-}
-
-showCar();
-
-showRecords();
-
-showReminders();
+renderAll();
 
 </script>
 
